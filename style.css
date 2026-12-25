@@ -59,7 +59,7 @@ a:hover { text-decoration-thickness: 0.16em; }
   gap: 2rem;
   padding-block: clamp(2.5rem, 5vw, 4rem) clamp(7.5rem, 14vw, 11rem);
   overflow: hidden;
-  background: var(--purple);
+  background: var(--purple) url('assets/hamburg.svg') center bottom / max(100%, min(160rem, 200vw)) auto no-repeat;
   color: #fff;
 }
 .hero p { margin: 0; }
@@ -169,8 +169,13 @@ footer p { margin: 0; max-width: none; }
   .status, .smaller, .sponsors, .closing { grid-template-columns: 1fr; }
 }
 
+/* From here on the skyline keeps its size, so the status sheet doesn't cover it. Smaller screens show the part from the TV tower to the Elbphilharmonie. */
+@media (max-width: 48rem) {
+  .hero { background-position: right -24rem bottom; background-size: 96rem auto; }
+}
+
 @media (max-width: 34rem) {
-  .hero { grid-template-columns: 1fr; gap: 0.75rem; }
+  .hero { grid-template-columns: 1fr; gap: 0.75rem; padding-bottom: 13rem; }
   .hero-gem { width: 9.5rem; margin-left: auto; }
   .format li:nth-child(n) { translate: none; }
 }
