@@ -13,6 +13,7 @@
   --board: #ece7f7;
   --gutter: clamp(1.25rem, 5vw, 4rem);
   --gap: clamp(4rem, 10vw, 8rem);
+  --shadow: 0 1.5rem 3rem -1.5rem rgb(31 18 56 / 0.35);
   --photo-overlap: clamp(5rem, 14vw, 10rem);
 }
 
@@ -30,7 +31,7 @@ body {
   padding-inline: max(var(--gutter), (100% - 70rem) / 2);
 }
 
-h1, h2, h3, .hero-date, .format strong, .subpage-header a {
+h1, h2, h3, .hero-date, .subpage-header a {
   font-stretch: 125%;
   font-weight: 900;
   line-height: 1.05;
@@ -38,34 +39,37 @@ h1, h2, h3, .hero-date, .format strong, .subpage-header a {
   text-wrap: balance;
 }
 h2 { margin: 0 0 1.25rem; font-size: clamp(1.75rem, 4vw, 2.75rem); }
-p { margin: 0 0 1em; max-width: 62ch; text-wrap: pretty; }
+p { margin: 0 0 1em; max-width: 55ch; text-wrap: pretty; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
 
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 0.08em; }
 a:hover { text-decoration-thickness: 0.16em; }
+/* Links that stand on their own get a tap target of at least 44px. */
+.hero a, .history h3 a, .closing li a, footer a, .subpage-header a { display: inline-block; padding-block: 0.6rem; }
+.history p a { padding-block: 0.6rem; }
+
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 
 /* Hero: the gem's lettering has the color of the background, so it looks cut out. */
 .hero {
   display: grid;
-  grid-template-columns: 1fr minmax(0, 27rem);
+  grid-template-columns: 1fr min(38%, 27rem);
   align-items: center;
   gap: 2rem;
-  padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(9rem, 15vw, 12rem);
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(7.5rem, 14vw, 11rem);
   overflow: hidden;
   background: var(--purple);
   color: #fff;
 }
 .hero p { margin: 0; }
-.hero h1 { margin: 0 0 1.5rem; font-size: clamp(1.5rem, 3.6vw, 2.5rem); }
-.hero .hero-date { margin-bottom: 1.5rem; font-size: clamp(3.75rem, 11vw, 8rem); line-height: 0.92; letter-spacing: -0.04em; }
-.hero .hero-place { margin-bottom: 1.5rem; font-size: clamp(1.25rem, 2.6vw, 1.75rem); font-weight: 600; }
-.hero-gem { width: 118%; max-width: none; rotate: -8deg; }
+.hero h1 { margin: 0 0 1.25rem; font-size: clamp(1.5rem, 3.6vw, 2.5rem); }
+.hero .hero-date { margin-bottom: 1.25rem; font-size: clamp(4.25rem, 11vw, 8rem); line-height: 0.92; letter-spacing: -0.04em; }
+.hero-place { font-size: clamp(1.125rem, 2.2vw, 1.5rem); font-weight: 600; }
+.hero .hero-status { width: fit-content; margin: 1rem 0; padding: 0.4rem 0.8rem; background: #fff; color: var(--ink); font-weight: 700; }
+.hero-gem { width: 112%; max-width: none; }
 
-/* Planning status, looks like a proposal sheet on the voting wall. */
-.sheet {
-  position: relative;
+.status {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: 2rem clamp(2rem, 6vw, 5rem);
@@ -73,20 +77,37 @@ a:hover { text-decoration-thickness: 0.16em; }
   margin: clamp(-8rem, -10vw, -5rem) auto 0;
   padding: clamp(1.75rem, 5vw, 4rem);
   background: #fff;
-  box-shadow: 0 1.5rem 3rem -1.5rem rgb(31 18 56 / 0.35);
+  box-shadow: var(--shadow);
 }
-.sheet p:last-child { margin: 0; }
-.sticker { position: absolute; top: -2.75rem; right: 6%; width: 7.5rem; rotate: 9deg; }
-.sheet dl { display: grid; gap: 1.25rem; align-content: start; margin: 0; }
-.sheet dt { font-weight: 800; color: var(--purple); }
-.sheet dd { margin: 0; }
+.status p:last-child { margin: 0; }
+.status dl { display: grid; gap: 1.25rem; align-content: start; margin: 0; }
+.status dt { font-weight: 800; color: var(--purple); }
+.status dd { margin: 0; }
 
-.format { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem clamp(2rem, 6vw, 5rem); padding-block: var(--gap); }
-.format ol { grid-row: span 2; display: grid; gap: 2rem; }
-.format strong { display: block; margin-bottom: 0.35rem; font-size: clamp(2.25rem, 6vw, 4rem); color: var(--purple); }
+/* The steps hang on the voting wall as proposal sheets. Gem stickers are the votes. */
+.format { padding-block: var(--gap); }
+.format ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 2.5rem 1.5rem; margin-block: 3.5rem var(--gap); }
+.format li { position: relative; display: flex; flex-direction: column; padding: 2.25rem 1.5rem 1.5rem; background: #fff; box-shadow: var(--shadow); }
+.format li:nth-child(1) { rotate: -1.6deg; }
+.format li:nth-child(2) { rotate: 1.1deg; translate: 0 0.9rem; }
+.format li:nth-child(3) { rotate: -0.7deg; translate: 0 -0.4rem; }
+.format li:nth-child(4) { rotate: 1.7deg; translate: 0 0.6rem; }
+.format li::before { content: ''; position: absolute; top: -0.7rem; left: calc(50% - 2.5rem); width: 5rem; height: 1.4rem; background: rgb(92 69 148 / 0.35); rotate: -2deg; }
+.format h3 { margin: 0 0 0.75rem; font-size: 1.75rem; color: var(--purple); }
+.votes {
+  display: flex;
+  aspect-ratio: 8;
+  margin-top: auto;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E%3Cpath fill='%23ece7f7' d='M617 175 478 36H154L17 173l301 301z'/%3E%3C/svg%3E") 0 0 / calc(100% / 6) auto repeat-x;
+}
+.votes img { width: calc(100% / 6); height: fit-content; }
+.votes img:nth-child(odd) { rotate: -9deg; }
+.votes img:nth-child(even) { rotate: 7deg; }
 
-figure { position: relative; width: min(62.5rem, 100% - 2 * var(--gutter)); margin: 0 auto; }
-figcaption { position: absolute; inset: auto auto 0 0; padding: 0.5rem 1rem; background: #fff; font-size: 1rem; }
+.smaller { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1rem clamp(2rem, 6vw, 5rem); }
+.smaller h2, .sponsors h2 { font-size: clamp(2.25rem, 6vw, 4rem); }
+
+figure { position: relative; display: grid; grid-template-columns: 56rem 1fr; gap: 1.5rem; width: min(70rem, 100% - 2 * var(--gutter)); margin: 0 auto; }
 
 .sponsors {
   display: grid;
@@ -97,7 +118,6 @@ figcaption { position: absolute; inset: auto auto 0 0; padding: 0.5rem 1rem; bac
   background: var(--red);
   font-weight: 500;
 }
-.sponsors h2 { font-size: clamp(2.25rem, 6vw, 4rem); }
 .button {
   display: inline-block;
   margin-top: 0.75rem;
@@ -107,15 +127,15 @@ figcaption { position: absolute; inset: auto auto 0 0; padding: 0.5rem 1rem; bac
   font-weight: 700;
   text-decoration: none;
 }
-.button:hover { background: var(--purple); }
+.button:hover { background: #fff; color: var(--ink); }
 .button:focus-visible { outline-color: var(--ink); }
 
 .history { padding-block: var(--gap); }
-.history ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 2.5rem 2rem; margin-top: 2.5rem; }
+.history ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 2.5rem 2rem; margin-top: 2.5rem; }
 .history img { width: 6.5rem; }
 .history li:nth-child(odd) img { rotate: -7deg; }
 .history li:nth-child(even) img { rotate: 5deg; }
-.history h3 { margin: 1rem 0 0.35rem; font-size: 2rem; }
+.history h3 { margin: 0.5rem 0 0; font-size: 2rem; }
 .history p { margin: 0; }
 
 .closing {
@@ -127,7 +147,7 @@ figcaption { position: absolute; inset: auto auto 0 0; padding: 0.5rem 1rem; bac
   color: #fff;
 }
 .closing ul { margin: 1.5rem 0; }
-.closing li { margin-bottom: 0.6rem; font-weight: 700; overflow-wrap: anywhere; }
+.closing li { font-weight: 700; overflow-wrap: anywhere; }
 
 footer { padding-block: 1.5rem 2.5rem; background: var(--purple); color: #fff; font-size: 1rem; }
 footer p { margin: 0; max-width: none; }
@@ -140,14 +160,22 @@ footer p { margin: 0; max-width: none; }
 .subpage address { margin-bottom: 1em; font-style: normal; }
 .subpage ul { margin-bottom: 1em; padding-left: 1.25rem; list-style: disc; }
 
+@media (max-width: 70rem) {
+  figure { grid-template-columns: 1fr; gap: 0; }
+  figcaption { padding: 0.75rem 1rem; background: #fff; }
+}
+
 @media (max-width: 52rem) {
-  .hero, .sheet, .format, .sponsors, .closing { grid-template-columns: 1fr; }
-  .hero-gem { width: min(88%, 24rem); margin: 0 -8% 0 auto; }
-  .sticker { width: 5.5rem; top: -2.25rem; }
-  figcaption { position: static; }
+  .status, .smaller, .sponsors, .closing { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 34rem) {
+  .hero { grid-template-columns: 1fr; gap: 0.75rem; }
+  .hero-gem { width: 9.5rem; margin-left: auto; }
+  .format li:nth-child(n) { translate: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-gem { animation: stick 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
-  @keyframes stick { from { scale: 1.25; rotate: 6deg; } }
+  @keyframes stick { from { scale: 1.25; rotate: 14deg; } }
 }
