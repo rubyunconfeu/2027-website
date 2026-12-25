@@ -104,9 +104,6 @@ a:hover { text-decoration-thickness: 0.16em; }
 .votes img:nth-child(odd) { rotate: -9deg; }
 .votes img:nth-child(even) { rotate: 7deg; }
 
-.smaller { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1rem clamp(2rem, 6vw, 5rem); }
-.smaller h2, .sponsors h2 { font-size: clamp(2.25rem, 6vw, 4rem); }
-
 figure { position: relative; display: grid; grid-template-columns: 56rem 1fr; gap: 1.5rem; width: min(70rem, 100% - 2 * var(--gutter)); margin: 0 auto; }
 
 .sponsors {
@@ -118,6 +115,7 @@ figure { position: relative; display: grid; grid-template-columns: 56rem 1fr; ga
   background: var(--red);
   font-weight: 500;
 }
+.sponsors h2 { font-size: clamp(2.25rem, 6vw, 4rem); }
 .button {
   display: inline-block;
   margin-top: 0.75rem;
@@ -166,7 +164,7 @@ footer p { margin: 0; max-width: none; }
 }
 
 @media (max-width: 52rem) {
-  .status, .smaller, .sponsors, .closing { grid-template-columns: 1fr; }
+  .status, .sponsors, .closing { grid-template-columns: 1fr; }
 }
 
 /* From here on the skyline keeps its size, so the status sheet doesn't cover it. Smaller screens show the part from the TV tower to the Elbphilharmonie. */
