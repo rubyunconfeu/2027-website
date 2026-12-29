@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-320 0 2560 600">
+  <!-- Hamburg seen from the south bank of the Elbe, west on the left. The waterline is at y=450. -->
+  <defs>
+    <g id="crane" fill="none" stroke="#453078" stroke-width="5">
+      <path d="M-20 0v-100M20 0v-100M-20-48h40M-20-48l40-52" />
+      <path stroke-width="4" d="M-20-100l12-50 28 50" />
+      <path stroke-width="2.5" d="M-8-150l56 50" />
+      <path stroke-width="8" d="M-24-100h74" />
+      <path fill="#453078" stroke="none" d="M22-118h22v16H22z" />
+    </g>
+    <g id="boom-down" fill="none" stroke="#453078">
+      <path stroke-width="7" d="M-20-100h-78" />
+      <path stroke-width="2.5" d="M-8-150l-84 50M-68-98v32" />
+      <path fill="#7f69b8" stroke="none" d="M-82-66h28v12h-28z" />
+    </g>
+    <path id="boom-up" fill="none" stroke="#453078" stroke-width="7" d="M-20-100l-30-54" />
+    <g id="arch" fill="none" stroke="#503a86">
+      <path stroke-width="6" d="M0-16Q52-78 104-16" />
+      <path stroke-width="2.5" d="M26-16v-22M52-16v-30M78-16v-22" />
+      <path stroke-width="7" d="M0-16h104" />
+      <path stroke-width="9" d="M0-16V8" />
+    </g>
+  </defs>
+
+  <!-- Köhlbrand bridge -->
+  <g fill="none" stroke="#503a86">
+    <path stroke-width="7" d="M-320 432Q190 340 500 446" />
+    <path stroke-width="8" d="M88 450l12-178 12 178M258 450l12-178 12 178" />
+    <path stroke-width="2.5" d="M100 280L20 392M100 280L48 390M100 280L76 389M100 280L124 389M100 280L152 389M100 280L180 390M270 280L190 390M270 280L218 392M270 280L246 394M270 280L294 399M270 280L322 404M270 280L350 409" />
+  </g>
+
+  <!-- City behind the harbor: roofs, St. Nikolai, town hall -->
+  <path fill="#503a86" d="M900 450v-34h26l12-12 12 12h30v-18h34v12h40l14-14 14 14h20v-20h30v14h98v-24h10l7-34 5-46 5 46 7 34h10v20h74v-10h34v-26l3-4 4-22 2-16 2 16 4 22 3 4v26h14v50z" />
+
+  <!-- Bridges over the Elbe -->
+  <use xlink:href="#arch" x="1640" y="450" /><use xlink:href="#arch" x="1744" y="450" /><use xlink:href="#arch" x="1848" y="450" />
+  <use xlink:href="#arch" x="1952" y="450" /><use xlink:href="#arch" x="2056" y="450" /><use xlink:href="#arch" x="2160" y="450" />
+
+  <!-- TV tower -->
+  <path fill="#453078" d="M990 450l6-292h2V84h1V50h2v34h1v74h2l6 292z" />
+  <path fill="#453078" d="M986 204h28v5h-28zM986 217h28v5h-28zM974 232h52l-6 12h-40zM964 256h72l-14 20h-44z" />
+  <path fill="#7f69b8" d="M971 260h58l-3 5h-52z" />
+
+  <!-- Quay and container cranes -->
+  <path fill="#453078" d="M480 443h1126v10H480zM-320 443h270v10h-270z" />
+  <use xlink:href="#crane" x="-230" y="446" /><use xlink:href="#boom-up" x="-230" y="446" />
+  <use xlink:href="#crane" x="-120" y="446" /><use xlink:href="#boom-up" x="-120" y="446" />
+  <g transform="translate(804 446) scale(.92)"><use xlink:href="#crane" /><use xlink:href="#boom-down" /></g>
+  <g transform="translate(888 446) scale(.92)"><use xlink:href="#crane" /><use xlink:href="#boom-up" /></g>
+
+  <!-- Container ship -->
+  <path fill="#503a86" d="M660 414h26v11h-26zM716 414h26v11h-26zM688 402h26v11h-26z" />
+  <path fill="#7f69b8" d="M688 414h26v11h-26zM716 402h26v11h-26z" />
+  <path fill="#453078" d="M744 414h26v11h-26zM624 426h170l-8 36H644zM630 426v-42h20v42zM624 384h32v7h-32z" />
+
+  <!-- Landungsbrücken with the clock tower -->
+  <path fill="#453078" d="M936 444v-20h14a13 13 0 0 1 26 0h64a13 13 0 0 1 26 0h18v-32h-3l12-14v-10h2v10l12 14h-3v52z" />
+  <circle cx="1094" cy="402" r="5" fill="#7f69b8" />
+
+  <!-- St. Michaelis -->
+  <path fill="#453078" d="M1182 444v-48h-8l12-22h44l12 22h-4v48zM1147 444V345h-4v-6h7v-16h-3v-5h6v-21h-4c1-9 6-16 12-19v-10h-2l5-9v-14h2v14l5 9h-2v10c6 3 11 10 12 19h-4v21h6v5h-3v16h7v6h-4v99z" />
+  <path fill="#5c4594" d="M1157 300h3v16h-3zM1163.500 300h3v16h-3zM1170 300h3v16h-3zM1194 406h6v20h-6zM1208 406h6v20h-6zM1222 406h6v20h-6z" />
+  <circle cx="1165" cy="362" r="10" fill="#7f69b8" />
+
+  <!-- Speicherstadt -->
+  <path fill="#453078" d="M1252 444v-34h6v-8h6v-8h16v8h6v8h32v-8h6v-8h16v8h6v8h32v-8h6v-8h16v8h6v42z" />
+  <path fill="#5c4594" d="M1269 404h6v8h-6zM1329 404h6v8h-6zM1389 404h6v8h-6zM1262 420h6v10h-6zM1276 420h6v10h-6zM1298 420h6v10h-6zM1322 420h6v10h-6zM1336 420h6v10h-6zM1358 420h6v10h-6zM1382 420h6v10h-6zM1396 420h6v10h-6z" />
+
+  <!-- Elbphilharmonie -->
+  <g transform="translate(159.2 44.4) scale(.9)">
+    <path fill="#453078" d="M1426 444v-54h166v54zM1436 390v-6h146v6z" />
+    <path fill="#7f69b8" d="M1426 384V268Q1452 322 1492 298 1518 338 1548 316 1568 340 1592 324V384z" />
+    <path fill="#5c4594" d="M1438 400h5v7h-5zM1456 400h5v7h-5zM1474 400h5v7h-5zM1492 400h5v7h-5zM1510 400h5v7h-5zM1528 400h5v7h-5zM1546 400h5v7h-5zM1564 400h5v7h-5zM1438 416h5v7h-5zM1456 416h5v7h-5zM1474 416h5v7h-5zM1492 416h5v7h-5zM1510 416h5v7h-5zM1528 416h5v7h-5zM1546 416h5v7h-5zM1564 416h5v7h-5z" />
+    <path fill="none" stroke="#5c4594" stroke-width="4" stroke-linecap="round" d="M1438 324h8M1456 338h10M1482 328h10M1438 352h12M1468 354h8M1500 348h12M1526 356h8M1552 344h10M1574 354h8M1450 370h8M1484 370h12M1516 370h8M1542 370h12M1572 370h6" />
+  </g>
+
+  <!-- Harbor ferry -->
+  <path fill="#453078" d="M1262 452h92l-10 14h-72zM1276 438h62l6 14h-68z" />
+  <path fill="#7f69b8" d="M1282 442h12v5h-12zM1300 442h12v5h-12zM1318 442h12v5h-12z" />
+
+  <!-- Water -->
+  <path fill="none" stroke="#503a86" stroke-width="4" stroke-linecap="round" d="M-290 474h70M-180 496h40M-90 470h50M-20 520h90M40 478h60M150 500h50M210 470h80M300 540h60M330 486h40M420 463h60M830 463h60M960 463h70M1120 463h50M1400 463h70M1520 463h40M1580 484h70M1620 530h50M1690 472h60M1780 500h90M1830 470h40M1900 536h60M1940 480h70M2060 470h50M2090 510h80M2170 476h40" />
+</svg>
