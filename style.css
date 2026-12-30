@@ -7,6 +7,9 @@
 }
 
 :root {
+  /* The site has no dark theme. "only" stops browsers from darkening the colors automatically. */
+  color-scheme: only light;
+
   --purple: #5c4594;
   --red: #e85454;
   --ink: #1f1238;
